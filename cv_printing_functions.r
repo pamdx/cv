@@ -463,7 +463,7 @@ print_europass_section <- function(cv, section_id, heading){
     )
   }
 
-  cat(paste0("<section class='ep-section'>\n<h2>", heading, "</h2>\n",
+  cat(paste0("<section class='ep-section ep-", section_id, "'>\n<h2>", heading, "</h2>\n",
              paste(entries, collapse = "\n"), "\n</section>\n\n"))
   invisible(cv)
 }
@@ -494,7 +494,7 @@ print_europass_languages <- function(cv, heading = "Language skills"){
     "<tr><th></th><th>Listening</th><th>Reading</th><th>Spoken interaction</th><th>Spoken production</th><th>Writing</th></tr>",
     "</thead><tbody>", paste(rows, collapse = ""), "</tbody></table>")
 
-  cat(paste0("<section class='ep-section'>\n<h2>", heading, "</h2>\n",
+  cat(paste0("<section class='ep-section ep-languages'>\n<h2>", heading, "</h2>\n",
              europass_entry("Language(s)", table_html), "\n</section>\n\n"))
   invisible(cv)
 }
@@ -509,7 +509,7 @@ print_europass_skills <- function(cv, heading = "IT skills"){
            paste(md_inline(sk$skill[sk$level == l]), collapse = " <span class='ep-dot'>&middot;</span> "),
            "</div></div>")
   }, character(1))
-  cat(paste0("<section class='ep-section'>\n<h2>", heading, "</h2>\n",
+  cat(paste0("<section class='ep-section ep-it-skills'>\n<h2>", heading, "</h2>\n",
              europass_entry("IT skills", paste(rows, collapse = "")),
              "\n</section>\n\n"))
   invisible(cv)

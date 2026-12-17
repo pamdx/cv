@@ -14,4 +14,5 @@ rmarkdown::render("cv.rmd",
 
 # Convert to PDF using Pagedown
 pagedown::chrome_print(input = tmp_html_cv_loc,
+                       browser = "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe",
                        output = "cv.pdf")

@@ -49,6 +49,8 @@ a{ color: var(--ep-blue); text-decoration: none; }
   border-bottom: 1px solid var(--ep-line);
   break-after: avoid;
 }
+/* Start "Courses and certifications" on a new page (PDF / paged view) */
+.ep-certifications{ break-before: page; margin-top: 0; }
 .ep-summary{ margin: 0; }
 
 /* Entry = dates column + content column */
